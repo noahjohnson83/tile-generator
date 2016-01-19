@@ -1,11 +1,14 @@
 ---
 name: test-tile
-version: 0.0.0
+label: A short description
 apps:
 - name: app1
   path: resources/app1.jar
 - name: app2
   path: resources/app2.jar
+blobs:
+- name: blob1
+  path: resources/blob1.zip
 brokers:
 - name: broker1
   path: resources/broker1.jar
@@ -16,6 +19,3 @@ buildpacks:
   path: resources/buildpack1.zip
 - name: buildpack2
   path: resources/buildpack2.zip
-blobs:
-- name: blob1
-  path: resources/blob1.zip
