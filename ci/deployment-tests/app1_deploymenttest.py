@@ -19,8 +19,6 @@ class VerifyApp1(unittest.TestCase):
 		headers = { 'Accept': 'application/json' }
 		response = requests.get(self.url + '/hello', headers=headers)
 		response.raise_for_status()
-		env = response.json()
-		print json.dumps(env, indent=4)
 
 	def test_receives_custom_properties(self):
 		headers = { 'Accept': 'application/json' }
