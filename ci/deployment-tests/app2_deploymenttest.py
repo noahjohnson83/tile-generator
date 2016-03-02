@@ -38,7 +38,7 @@ class VerifyApp2(unittest.TestCase):
 		response.raise_for_status()
 		env = response.json()
 		vcap_services = json.loads(env.get('VCAP_SERVICES'))
-		broker1_service = vcap_services.get('broker1-service', None)
+		broker1_service = vcap_services.get('service-broker1-service', None)
 		self.assertTrue(broker1_service is not None)
 		self.assertEquals(len(broker1_service), 1)
 		self.assertEquals(broker1_service[0].get('plan'), 'first-plan')
@@ -60,6 +60,18 @@ class VerifyApp2(unittest.TestCase):
 		vcap_application = json.loads(env.get('VCAP_APPLICATION'))
 		space= vcap_application.get('space_name')
 		self.assertEquals(space, 'test-tile-space')
+
+	def test_receives_expected_admin_credentials(self):
+		headers = { 'Accept': 'application/json' }
+		response = requests.get(self.url + '/env', headers=headers)
+		response.raise_for_status()
+		env = response.json()
+		user = env.get('CF_ADMIN_USER')
+		username = env.get('CF_ADMIN_USERNAME')
+		password = env.get('CF_ADMIN_PASSWORD')
+		self.assertEquals(user, username)
+		self.assertEquals(user, 'system_services')
+		self.assertFalse(password is None)
 
 if __name__ == '__main__':
 	unittest.main()
