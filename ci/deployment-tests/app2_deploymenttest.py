@@ -50,10 +50,10 @@ class VerifyApp2(unittest.TestCase):
 		response = requests.get(self.url + '/env', headers=headers)
 		response.raise_for_status()
 		env = response.json()
-		self.assertTrue(env.get('TG_TEST_APP5_REDIS_LEADER_Z1_HOST') is not None)
-		self.assertTrue(env.get('TG_TEST_APP5_REDIS_LEADER_Z1_HOSTS') is not None)
-		self.assertTrue(env.get('TG_TEST_APP5_REDIS_Z1_HOST') is not None)
-		self.assertTrue(env.get('TG_TEST_APP5_REDIS_Z1_HOSTS') is not None)
+		self.assertTrue(env.get('REDIS_HOST') is not None)
+		self.assertTrue(env.get('REDIS_HOSTS') is not None)
+		self.assertTrue(env.get('NATS_HOST') is not None)
+		self.assertTrue(env.get('NATS_HOSTS') is not None)
 
 	def test_receives_expected_services(self):
 		headers = { 'Accept': 'application/json' }
